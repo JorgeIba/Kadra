@@ -32,6 +32,7 @@ export interface PortfolioProjectionEarningPaceReadModel {
   daily: number
   monthly: number
   yearly: number
+  equivalentAnnualRate: number | null
 }
 
 export interface InvestmentProjectionReadModel {
@@ -91,6 +92,10 @@ export function projectPortfolioAtDate(
       return investment.derivedStatus === DERIVED_STATUSES.active
     }),
   )
+  const activeInvestedAmount = activeProjectedPortfolio.investments.reduce(
+    (sum, investment) => sum + investment.currentInvestedAmount,
+    0,
+  )
 
   // Calculate any extra cash generated during the projection window (e.g. keep-as-cash matured balance)
   const totalExtraCash = projectedStates.reduce(
@@ -123,6 +128,12 @@ export function projectPortfolioAtDate(
       daily: activeProjectedPortfolio.totalEstimatedDailyReturn,
       monthly: activeProjectedPortfolio.totalEstimatedMonthlyReturn,
       yearly: activeProjectedPortfolio.totalEstimatedYearlyReturn,
+      equivalentAnnualRate:
+        activeInvestedAmount > 0
+          ? (activeProjectedPortfolio.totalEstimatedYearlyReturn /
+              activeInvestedAmount) *
+            100
+          : null,
     },
     investments: projectedStates.map(
       ({ baseline, projected, projectedValue }) => {

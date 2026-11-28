@@ -1,10 +1,13 @@
 import { MoneyAmount } from "@/app/components/MoneyAmount"
+import { useLocale } from "@/app/i18n"
+import { formatPercentage } from "@/lib/formatters"
 import { useTranslation } from "react-i18next"
 
 export interface PortfolioEarningPace {
   daily: number
   monthly: number
   yearly: number
+  equivalentAnnualRate: number | null
 }
 
 interface PortfolioEarningPaceMetricsProps {
@@ -19,6 +22,7 @@ export function PortfolioEarningPaceMetrics({
   title,
 }: PortfolioEarningPaceMetricsProps) {
   const { t } = useTranslation()
+  const { activeLocale } = useLocale()
   const earningPaceItems = [
     { key: "daily", label: t("common.earningPace.perDay") },
     { key: "monthly", label: t("common.earningPace.perMonth") },
@@ -50,6 +54,16 @@ export function PortfolioEarningPaceMetrics({
             <AnimatedPaceValue value={pace[item.key]} />
           </div>
         ))}
+        <div className="flex items-baseline justify-between gap-4 px-3 py-2.5">
+          <p className="text-xs leading-none text-muted-foreground">
+            {t("common.earningPace.equivalentAnnualRate")}
+          </p>
+          <p className="font-ledger text-lg leading-none text-foreground tabular-nums">
+            {pace.equivalentAnnualRate === null
+              ? "—"
+              : formatPercentage(pace.equivalentAnnualRate, activeLocale)}
+          </p>
+        </div>
       </div>
     </div>
   )
