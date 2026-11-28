@@ -32,6 +32,7 @@ This document holds future ideas and deferred work that are worth remembering, b
   needs product discussion before implementation
 - form draft restore so a screen crash does not risk losing in-progress user input
 - more detailed payout schedule anchoring, such as weekly-on-Tuesday or monthly-on-specific-day
+- distinguish interest-bearing capital from accrued interest awaiting reinvestment. The current approximate model can include pending interest in the earning pace and equivalent annual rate before a payout; rate, contribution, or lifecycle boundaries can also carry it into a new calculation segment early, affecting estimated values and projections. This approximation is accepted for now. A future improvement should track pending interest separately, reinvest it at the modeled payment boundary, and preserve the payment schedule across changes in terms. Cover before, at, and after reinvestment, including changes within a payment period. The existing simplified payment intervals can remain until more detailed payout schedules are designed.
 - custom production domain after the free Vercel URL is validated on iPhone
 - Vercel Speed Insights or similar real-user performance monitoring after MVP usage starts
 - if route transitions ever make the top bar, bottom nav, or app shell flicker,

@@ -11,6 +11,31 @@ const baselineDate = new Date("2026-01-16T12:00:00.000Z")
 const investments = [fixedInvestment, openEndedInvestment]
 
 describe("portfolio projections", () => {
+  it("weights current rates by the active invested amounts", () => {
+    const date = new Date("2026-01-01T12:00:00.000Z")
+    const projection = projectPortfolioAtDate(investments, date, date)
+
+    expect(projection.earningPace.equivalentAnnualRate).toBeCloseTo(
+      (36_500 * 10 + 10_000 * 7.3) / 46_500,
+    )
+  })
+
+  it("distinguishes no active capital from an active zero rate", () => {
+    const date = new Date("2026-01-01T12:00:00.000Z")
+    const zeroRate = {
+      ...openEndedInvestment,
+      rateEvents: [{ ...openEndedInvestment.rateEvents[0], annualRate: 0 }],
+    }
+
+    expect(
+      projectPortfolioAtDate([], date, date).earningPace.equivalentAnnualRate,
+    ).toBeNull()
+    expect(
+      projectPortfolioAtDate([zeroRate], date, date).earningPace
+        .equivalentAnnualRate,
+    ).toBe(0)
+  })
+
   it("projects portfolio value and earnings at a target date", () => {
     const projection = projectPortfolioAtDate(
       investments,
@@ -100,6 +125,7 @@ describe("portfolio projections", () => {
     // Total value = active open-ended + matured CD value ($36,650)
     // Earning pace is only open-ended's daily return (~2)
     expect(projection.earningPace.daily).toBeCloseTo(2.018079, 3)
+    expect(projection.earningPace.equivalentAnnualRate).toBeCloseTo(7.3)
 
     // Check that individual breakdown values match the sum
     const sumBreakdown = projection.investments.reduce(
@@ -123,6 +149,7 @@ describe("portfolio projections", () => {
 
     // Earning pace is high (~12 daily return) because CD is still earning interest.
     expect(projection.earningPace.daily).toBeCloseTo(12.018079, 3)
+    expect(projection.earningPace.equivalentAnnualRate).toBeGreaterThan(7.3)
 
     const sumBreakdown = projection.investments.reduce(
       (sum, inv) => sum + inv.projectedValue,

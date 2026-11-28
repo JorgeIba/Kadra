@@ -53,6 +53,7 @@ export interface TranslationCatalog {
       unknownInstitution: string
     }
     earningPace: {
+      equivalentAnnualRate: string
       perDay: string
       perMonth: string
       perYear: string
@@ -679,6 +680,7 @@ export const enUS = {
       unknownInstitution: "Unknown institution",
     },
     earningPace: {
+      equivalentAnnualRate: "Equivalent annual rate",
       perDay: "Per day",
       perMonth: "Per month",
       perYear: "Per year",

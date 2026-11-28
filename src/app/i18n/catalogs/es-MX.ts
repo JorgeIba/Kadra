@@ -52,6 +52,7 @@ export const esMX = {
       unknownInstitution: "Institución desconocida",
     },
     earningPace: {
+      equivalentAnnualRate: "Tasa anual equivalente",
       perDay: "Por día",
       perMonth: "Por mes",
       perYear: "Por año",
